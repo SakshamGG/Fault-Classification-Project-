@@ -11,8 +11,11 @@ from sklearn.metrics import (
     accuracy_score,
     classification_report,
     confusion_matrix,
+    roc_curve,
+    auc,
     precision_recall_fscore_support,
 )
+from sklearn.preprocessing import label_binarize
 
 from dataset import train_test_split_and_scale, create_dataloaders
 from model import Bearing1DCNN
@@ -79,6 +82,63 @@ def plot_confusion_matrix(
     plt.close()
 
 
+def plot_roc_curve(
+    y_true: np.ndarray,
+    y_score: np.ndarray,
+    run_dir: str,
+    class_names: List[str],
+) -> None:
+    """
+    Plot one-vs-rest ROC curves for multi-class classification.
+
+    y_score should be probabilities with shape (n_samples, n_classes).
+    """
+    n_classes = y_score.shape[1]
+    classes = list(range(n_classes))
+    y_true_bin = label_binarize(y_true, classes=classes)
+
+    # Ensure 2D in case of degenerate cases.
+    if y_true_bin.ndim == 1:
+        y_true_bin = y_true_bin.reshape(-1, 1)
+
+    plt.figure(figsize=(7, 6))
+
+    # Chance line
+    plt.plot([0, 1], [0, 1], "k--", linewidth=1, label="Chance")
+
+    # Per-class ROC
+    for i in range(n_classes):
+        # If a class is missing in y_true, ROC is undefined.
+        if np.sum(y_true_bin[:, i]) == 0:
+            continue
+        fpr, tpr, _ = roc_curve(y_true_bin[:, i], y_score[:, i])
+        roc_auc = auc(fpr, tpr)
+        label = class_names[i] if i < len(class_names) else f"Class {i}"
+        plt.plot(fpr, tpr, linewidth=2, label=f"{label} (AUC={roc_auc:.3f})")
+
+    # Micro-average ROC (treat every class prediction equally)
+    if y_true_bin.size > 0:
+        fpr_micro, tpr_micro, _ = roc_curve(y_true_bin.ravel(), y_score.ravel())
+        roc_auc_micro = auc(fpr_micro, tpr_micro)
+        plt.plot(
+            fpr_micro,
+            tpr_micro,
+            linewidth=3,
+            linestyle=":",
+            label=f"micro-average (AUC={roc_auc_micro:.3f})",
+        )
+
+    plt.xlabel("False Positive Rate")
+    plt.ylabel("True Positive Rate")
+    plt.title("Receiver Operating Characteristic (ROC) - One-vs-Rest")
+    plt.legend(loc="lower right", fontsize="small")
+    plt.tight_layout()
+
+    output_path = os.path.join(run_dir, "roc_curve.png")
+    plt.savefig(output_path)
+    plt.close()
+
+
 def train_one_epoch(
     model: torch.nn.Module,
     dataloader: torch.utils.data.DataLoader,
@@ -113,6 +173,7 @@ def evaluate(
     model.eval()
     all_preds: List[int] = []
     all_labels: List[int] = []
+    all_probs: List[np.ndarray] = []
 
     with torch.no_grad():
         for inputs, labels in dataloader:
@@ -120,13 +181,16 @@ def evaluate(
             labels = labels.to(device)
 
             outputs = model(inputs)
-            _, preds = torch.max(outputs, 1)
+            probs = torch.softmax(outputs, dim=1)
+            _, preds = torch.max(probs, 1)
 
             all_preds.extend(preds.cpu().numpy().tolist())
             all_labels.extend(labels.cpu().numpy().tolist())
+            all_probs.append(probs.cpu().numpy())
 
     y_true = np.array(all_labels)
     y_pred = np.array(all_preds)
+    y_score = np.vstack(all_probs) if len(all_probs) > 0 else np.zeros((0, 0))
 
     acc = accuracy_score(y_true, y_pred)
     precision, recall, f1, _ = precision_recall_fscore_support(
@@ -141,8 +205,12 @@ def evaluate(
     # Save confusion matrix plot
     plot_confusion_matrix(y_true, y_pred, run_dir=run_dir)
 
-    # Save detailed classification report
+    # Save ROC curve plot (multi-class, one-vs-rest)
     class_names = ["HB", "BF", "IRF", "ORF", "CF"]
+    if y_score.shape[1] > 0:
+        plot_roc_curve(y_true, y_score, run_dir=run_dir, class_names=class_names)
+
+    # Save detailed classification report
     report = classification_report(
         y_true, y_pred, target_names=class_names, zero_division=0
     )

@@ -53,4 +53,5 @@ Running `train.py` will:
 - Print final test accuracy.
 - Save a training loss plot as `loss_curve.png`.
 - Save a confusion matrix plot as `confusion_matrix.png`.
+- Save a multi-class ROC curve plot as `roc_curve.png`.
 
