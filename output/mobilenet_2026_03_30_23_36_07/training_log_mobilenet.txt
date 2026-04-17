@@ -1,0 +1,28 @@
+Architecture: mobilenet
+Dataset size (segments): 14256
+Segment length: 2048
+Number of epochs: 20
+Learning rate: 0.001
+Optimizer: Adam
+Final test accuracy: 0.9954
+Training loss per epoch:
+  Epoch 1: 0.518832
+  Epoch 2: 0.174193
+  Epoch 3: 0.096121
+  Epoch 4: 0.057766
+  Epoch 5: 0.031190
+  Epoch 6: 0.047496
+  Epoch 7: 0.042366
+  Epoch 8: 0.047974
+  Epoch 9: 0.054542
+  Epoch 10: 0.007905
+  Epoch 11: 0.011153
+  Epoch 12: 0.014112
+  Epoch 13: 0.007111
+  Epoch 14: 0.007002
+  Epoch 15: 0.008172
+  Epoch 16: 0.019027
+  Epoch 17: 0.036800
+  Epoch 18: 0.020339
+  Epoch 19: 0.016963
+  Epoch 20: 0.017019

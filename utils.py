@@ -74,7 +74,7 @@ def load_signal_from_mat(path: str, key: str = MAT_SIGNAL_KEY) -> np.ndarray:
 
 
 def segment_signal(
-    signal: np.ndarray, window_size: int = 2048, overlap: float = 0.5
+    signal: np.ndarray, window_size: int = 2048, overlap: float = 0.75
 ) -> np.ndarray:
     """
     Segment a 1D signal into overlapping windows.
@@ -112,7 +112,7 @@ def segment_signal(
 
 
 def build_dataset_from_directory(
-    root_dir: str, window_size: int = 2048, overlap: float = 0.5
+    root_dir: str, window_size: int = 2048, overlap: float = 0.75
 ) -> Tuple[np.ndarray, np.ndarray]:
     """
     Scan root_dir for .mat files, load signals, segment, and create dataset arrays.

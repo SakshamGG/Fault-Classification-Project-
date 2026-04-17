@@ -1,0 +1,28 @@
+Architecture: resnext_attention
+Dataset size (segments): 28493
+Segment length: 2048
+Number of epochs: 20
+Learning rate: 0.001
+Optimizer: Adam
+Final test accuracy: 0.9977
+Training loss per epoch:
+  Epoch 1: 0.338836
+  Epoch 2: 0.069757
+  Epoch 3: 0.048562
+  Epoch 4: 0.044088
+  Epoch 5: 0.026053
+  Epoch 6: 0.018636
+  Epoch 7: 0.020764
+  Epoch 8: 0.020203
+  Epoch 9: 0.043628
+  Epoch 10: 0.012481
+  Epoch 11: 0.012743
+  Epoch 12: 0.022605
+  Epoch 13: 0.006324
+  Epoch 14: 0.016233
+  Epoch 15: 0.024157
+  Epoch 16: 0.027477
+  Epoch 17: 0.013992
+  Epoch 18: 0.010234
+  Epoch 19: 0.012621
+  Epoch 20: 0.009544

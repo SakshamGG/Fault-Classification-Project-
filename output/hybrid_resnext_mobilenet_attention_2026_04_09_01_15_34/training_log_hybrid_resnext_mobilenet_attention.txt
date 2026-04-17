@@ -1,0 +1,9 @@
+Architecture: hybrid_resnext_mobilenet_attention
+Dataset size (segments): 14256
+Segment length: 2048
+Number of epochs: 1
+Learning rate: 0.001
+Optimizer: Adam
+Final test accuracy: 0.7791
+Training loss per epoch:
+  Epoch 1: 0.460444

@@ -1,0 +1,28 @@
+Architecture: efficientnet
+Dataset size (segments): 14256
+Segment length: 2048
+Number of epochs: 20
+Learning rate: 0.001
+Optimizer: Adam
+Final test accuracy: 0.9923
+Training loss per epoch:
+  Epoch 1: 0.333329
+  Epoch 2: 0.090473
+  Epoch 3: 0.044610
+  Epoch 4: 0.037339
+  Epoch 5: 0.020294
+  Epoch 6: 0.034860
+  Epoch 7: 0.023614
+  Epoch 8: 0.011366
+  Epoch 9: 0.022766
+  Epoch 10: 0.005716
+  Epoch 11: 0.007581
+  Epoch 12: 0.021165
+  Epoch 13: 0.025798
+  Epoch 14: 0.010864
+  Epoch 15: 0.005561
+  Epoch 16: 0.005434
+  Epoch 17: 0.005633
+  Epoch 18: 0.006331
+  Epoch 19: 0.005284
+  Epoch 20: 0.032241

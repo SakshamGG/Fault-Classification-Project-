@@ -1,0 +1,11 @@
+              precision    recall  f1-score   support
+
+          HB       0.90      1.00      0.95       638
+          BF       0.95      0.96      0.95       746
+         IRF       0.93      0.86      0.89       405
+         ORF       0.97      0.81      0.88       545
+          CF       0.93      0.99      0.96       518
+
+    accuracy                           0.93      2852
+   macro avg       0.93      0.92      0.93      2852
+weighted avg       0.93      0.93      0.93      2852

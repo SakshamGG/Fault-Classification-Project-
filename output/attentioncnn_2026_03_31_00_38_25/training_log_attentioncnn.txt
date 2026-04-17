@@ -1,0 +1,28 @@
+Architecture: attentioncnn
+Dataset size (segments): 14256
+Segment length: 2048
+Number of epochs: 20
+Learning rate: 0.001
+Optimizer: Adam
+Final test accuracy: 0.8808
+Training loss per epoch:
+  Epoch 1: 1.043560
+  Epoch 2: 0.524623
+  Epoch 3: 0.292372
+  Epoch 4: 0.174838
+  Epoch 5: 0.121190
+  Epoch 6: 0.092914
+  Epoch 7: 0.074892
+  Epoch 8: 0.058950
+  Epoch 9: 0.063844
+  Epoch 10: 0.043811
+  Epoch 11: 0.036415
+  Epoch 12: 0.051123
+  Epoch 13: 0.033967
+  Epoch 14: 0.036713
+  Epoch 15: 0.028408
+  Epoch 16: 0.075952
+  Epoch 17: 0.028364
+  Epoch 18: 0.034821
+  Epoch 19: 0.029069
+  Epoch 20: 0.030053
